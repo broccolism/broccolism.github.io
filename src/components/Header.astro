@@ -1,0 +1,28 @@
+---
+import { SITE_TITLE } from '../consts';
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (path: string) => `${base}${path}`;
+const isActive = (path: string) => {
+  const full = withBase(path);
+  if (path === '/') return pathname === full || pathname === `${full}/`;
+  return pathname.startsWith(full);
+};
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href={withBase('/')}>
+      <span aria-hidden="true">🥦</span>
+      <span>{SITE_TITLE}</span>
+    </a>
+    <nav class="nav-group" aria-label="주 메뉴">
+      <a class:list={['nav-link', { active: isActive('/blog') }]} href={withBase('/blog/')}>Posts</a>
+      <a class:list={['nav-link', { active: isActive('/tags') }]} href={withBase('/tags/')}>Tags</a>
+      <a class:list={['nav-link', { active: isActive('/about') }]} href={withBase('/about/')}>About</a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

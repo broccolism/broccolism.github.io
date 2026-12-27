@@ -1,0 +1,30 @@
+<button
+  id="theme-toggle"
+  class="theme-toggle"
+  type="button"
+  aria-label="테마 전환"
+  title="라이트 / 다크 모드 전환"
+>
+  <span id="theme-icon" aria-hidden="true">🌙</span>
+</button>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('theme-toggle');
+    const icon = document.getElementById('theme-icon');
+    const root = document.documentElement;
+
+    function syncIcon() {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      if (icon) icon.textContent = dark ? '☀️' : '🌙';
+    }
+
+    syncIcon();
+    btn?.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncIcon();
+    });
+  })();
+</script>

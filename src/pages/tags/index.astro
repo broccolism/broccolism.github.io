@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { tagToSlug } from '../../utils/tags';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const counts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+}
+const sortedTags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="Tags" description="태그별 글 모음">
+  <h1 style="margin-top: 0; font-size: 1.8rem;">Tags</h1>
+  {sortedTags.length === 0 ? (
+    <p style="color: var(--text-muted);">
+      아직 등록된 태그가 없습니다. Velog RSS에는 태그 정보가 포함되지 않으므로,
+      <code>scripts/export-velog-browser.js</code>로 전체 백업을 받아
+      <code>npm run import-velog</code>를 실행하면 기존 태그가 자동으로 채워집니다.
+    </p>
+  ) : (
+    <div class="tag-list" style="gap: 0.6rem;">
+      {sortedTags.map(([tag, count]) => (
+        <a
+          class="tag-pill"
+          style="padding: 0.35rem 0.85rem; font-size: 0.9rem;"
+          href={`${base}/tags/${encodeURIComponent(tagToSlug(tag))}/`}
+        >
+          #{tag} ({count})
+        </a>
+      ))}
+    </div>
+  )}
+</BaseLayout>

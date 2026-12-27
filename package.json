@@ -1,0 +1,22 @@
+{
+  "name": "broccolism-blog",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal blog for broccolism built with Astro and hosted on GitHub Pages",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "download-images": "node scripts/download-images.mjs",
+    "import-velog": "node scripts/import-velog-json.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/rss": "^4.0.9",
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.1.0"
+  }
+}

@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { tagToSlug } from '../utils/tags';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  prevPost?: CollectionEntry<'blog'> | null;
+  nextPost?: CollectionEntry<'blog'> | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, series, thumbnail, originalUrl } = post.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('ko-KR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+---
+
+<BaseLayout title={title} description={description} image={thumbnail}>
+  <article>
+    <header class="article-header">
+      {series && (
+        <div class="post-meta" style="margin-bottom: 0.4rem;">
+          <span>시리즈: {series}</span>
+        </div>
+      )}
+      <h1 class="article-title">{title}</h1>
+      <div class="post-meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && (
+          <span>(수정: {formatDate(updatedDate)})</span>
+        )}
+      </div>
+      {tags.length > 0 && (
+        <div class="tag-list" style="margin-top: 0.75rem;">
+          {tags.map((tag) => (
+            <a class="tag-pill" href={`${base}/tags/${encodeURIComponent(tagToSlug(tag))}/`}>#{tag}</a>
+          ))}
+        </div>
+      )}
+      {originalUrl && (
+        <div class="origin-note">
+          원본: <a href={originalUrl} target="_blank" rel="noopener noreferrer">Velog에서 보기 ↗</a>
+        </div>
+      )}
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    {(prevPost || nextPost) && (
+      <nav class="post-nav" aria-label="이전 및 다음 글">
+        {prevPost ? (
+          <a class="post-nav-card" href={`${base}/blog/${prevPost.id}/`}>
+            <span class="post-nav-label">← 이전 글</span>
+            <span class="post-nav-title">{prevPost.data.title}</span>
+          </a>
+        ) : <div />}
+        {nextPost ? (
+          <a class="post-nav-card" href={`${base}/blog/${nextPost.id}/`} style="text-align: right;">
+            <span class="post-nav-label">다음 글 →</span>
+            <span class="post-nav-title">{nextPost.data.title}</span>
+          </a>
+        ) : <div />}
+      </nav>
+    )}
+  </article>
+</BaseLayout>

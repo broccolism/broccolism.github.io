@@ -1,0 +1,16 @@
+---
+import { AUTHOR_NAME, GITHUB_URL, VELOG_URL } from '../consts';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© {year} {AUTHOR_NAME}</span>
+    <div class="footer-links">
+      <a href={`${base}/rss.xml`}>RSS</a>
+      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={VELOG_URL} target="_blank" rel="noopener noreferrer">Velog</a>
+    </div>
+  </div>
+</footer>

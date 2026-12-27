@@ -1,0 +1,290 @@
+{
+  "source": "https://v2.velog.io/rss/broccolism",
+  "note": "Velog RSS returns the latest 20 public posts without tags or short_description. Use scripts/export-velog-browser.js + scripts/import-velog-json.mjs to backfill older posts, tags, series, and private posts.",
+  "totalMigratedPosts": 20,
+  "totalUniqueImageUrls": 66,
+  "posts": [
+    {
+      "file": "src/content/blog/2026-12-27-2026-summary.md",
+      "title": "몰려오는 파도 위에 올라타기 - 2026년 회고",
+      "pubDate": "2026-12-27",
+      "url_slug": "2026-summary",
+      "originalUrl": "https://velog.io/@broccolism/2026-summary",
+      "description": "참고로 위 다이어그램은 https://broccolism.github.io/graceful-aging/ 에서 직접 만들 수 있다. 이번 회고 글을 쓰는 원동력은 약간의 황당함이다. 올 한 해 내게 일어난 일 중 예상했던 일은 4가지뿐이었다. 그중 절…",
+      "imageCount": 4,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/39029921-19a8-4690-aafc-d83348a03ea2/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/a4b6a792-ab7e-4ae5-aff3-5989dfd7bef8/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/b1f32563-7215-4334-9af6-1294c6b6c162/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/d70f7e98-9b8b-4075-8a4d-a715e75c494b/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2026-09-07-9-9일마다-새-모델이-나와도-사람은-그대로.md",
+      "title": "🐟 9.9일마다 새 모델이 나와도 사람은 그대로",
+      "pubDate": "2026-09-07",
+      "url_slug": "9.9일마다-새-모델이-나와도-사람은-그대로",
+      "originalUrl": "https://velog.io/@broccolism/9.9%EC%9D%BC%EB%A7%88%EB%8B%A4-%EC%83%88-%EB%AA%A8%EB%8D%B8%EC%9D%B4-%EB%82%98%EC%99%80%EB%8F%84-%EC%82%AC%EB%9E%8C%EC%9D%80-%EA%B7%B8%EB%8C%80%EB%A1%9C",
+      "description": "서론 OREILLY 에서 나온 <다시, 소프트웨어 엔지니어> 를 읽고 있다. 요즘 한창 소프트 스킬과 커리어에 대한 생각이 많아져서 관심있는 장만 골라서 읽고 있는 중이다. 이번 글의 내용은 13장. 기술 세계의 소프트 스킬 장을 읽으면서 한 생각이…",
+      "imageCount": 3,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/2152253d-7290-456a-8a4f-2faed901cdef/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/267c570b-1c41-4818-ac4f-251f66e6961e/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/4623ab5e-4515-474d-a771-6fd204598ff1/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2026-07-05-2026-상반기-회고-게으르게-개발하지-말-것.md",
+      "title": "2026 상반기 회고 - 게으르게 개발하지 말 것",
+      "pubDate": "2026-07-05",
+      "url_slug": "2026-상반기-회고-게으르게-개발하지-말-것",
+      "originalUrl": "https://velog.io/@broccolism/2026-%EC%83%81%EB%B0%98%EA%B8%B0-%ED%9A%8C%EA%B3%A0-%EA%B2%8C%EC%9C%BC%EB%A5%B4%EA%B2%8C-%EA%B0%9C%EB%B0%9C%ED%95%98%EC%A7%80-%EB%A7%90-%EA%B2%83",
+      "description": "들어가며 현타가 오는 시기였다. AI가 뛰어나서 그런 게 아니었다. 문득, 내가 하고 있는 일이 무엇을 생산하고 있는지 헷갈렸기 때문이었다. LLM의 발전으로 바이브코딩은 이제 누구나 할 수 있는 일이 되었다. 이건 중요하지 않았다. 중요한 건 나도…",
+      "imageCount": 2,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/219aaa93-b4c9-45c9-9b89-1a58a1b779be/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/e4b30aa0-557a-4c30-8113-aaa3698a6640/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2026-03-29-미니멀리즘-프로그래머-소프트-스킬-향상을-위한-액션-아이템-정리해보기-웹-개발자-독서-후기.md",
+      "title": "<미니멀리즘 프로그래머> 읽고 바로 써먹을 수 있는 것들 - 웹 개발자 독서 후기",
+      "pubDate": "2026-03-29",
+      "url_slug": "미니멀리즘-프로그래머-소프트-스킬-향상을-위한-액션-아이템-정리해보기-웹-개발자-독서-후기",
+      "originalUrl": "https://velog.io/@broccolism/%EB%AF%B8%EB%8B%88%EB%A9%80%EB%A6%AC%EC%A6%98-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8-%EC%86%8C%ED%94%84%ED%8A%B8-%EC%8A%A4%ED%82%AC-%ED%96%A5%EC%83%81%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%95%A1%EC%85%98-%EC%95%84%EC%9D%B4%ED%85%9C-%EC%A0%95%EB%A6%AC%ED%95%B4%EB%B3%B4%EA%B8%B0-%EC%9B%B9-%EA%B0%9C%EB%B0%9C%EC%9E%90-%EB%8F%85%EC%84%9C-%ED%9B%84%EA%B8%B0",
+      "description": "한빛미디어 서평단 <나는리뷰어다> 활동을 위해서 책을 협찬 받아 작성된 서평입니다. 현실에서 온 책 실제 개발 업무와 맞닿아 있는 생생한 이야기가 담겨있다. 챕터 2. 코드 다이어트 장에 나온 이 내용이 특히나 공감되었다. 대학교 3, 4학년 때 학…",
+      "imageCount": 11,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/1c052a9a-7617-4365-80a0-1253baf97c8d/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/24fb7b59-0907-4cc8-8a40-ee2062320767/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/3fb2f5c1-979d-4552-b1ad-e3c94b7c8386/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/6c3df643-6771-4b9a-965a-b555a5a58f85/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/832060bd-7ca6-4e99-94f8-46f251940e6f/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/8cce1234-626d-4d9e-862c-0dc1f6ae4983/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/b452ce81-f35b-43c0-8d2d-15d499dc2eb3/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/bf7cd61f-1108-44a3-ab95-53ae3c609538/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/cf43e98e-45c7-435e-b082-5936f554e336/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/f0707f2c-6995-4969-8ca4-5e97d92067ad/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/fbcb785a-f091-46ae-979a-4fee94ee8cb3/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2026-03-01-카프카-형이-왜-거기서-나와-AI-에이전트-엔지니어링-웹-개발자-독서-후기.md",
+      "title": "카프카… 형이 왜 거기서 나와…? <AI 에이전트 엔지니어링> 웹 개발자 독서 후기",
+      "pubDate": "2026-03-01",
+      "url_slug": "카프카-형이-왜-거기서-나와-AI-에이전트-엔지니어링-웹-개발자-독서-후기",
+      "originalUrl": "https://velog.io/@broccolism/%EC%B9%B4%ED%94%84%EC%B9%B4-%ED%98%95%EC%9D%B4-%EC%99%9C-%EA%B1%B0%EA%B8%B0%EC%84%9C-%EB%82%98%EC%99%80-AI-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81-%EC%9B%B9-%EA%B0%9C%EB%B0%9C%EC%9E%90-%EB%8F%85%EC%84%9C-%ED%9B%84%EA%B8%B0",
+      "description": "한빛미디어 서평단 <나는리뷰어다> 활동을 위해서 책을 협찬 받아 작성된 서평입니다. 책 소개 흥미로우면서도 얻은 게 많은 책이었다. AI 에이전트를 🦄마법🪄이 아닌 소프트웨어로 바라볼 수 있게 해준 책이다. AI 모델이나 에이전트에 대한 배경 지식은…",
+      "imageCount": 6,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/0572cb4c-f838-4add-b333-b04efd0e7755/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/29277c00-4500-4a24-b9c5-bde34d8c2a31/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/4c900d71-3bc4-4f82-ae56-60bec1af62dc/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/675744aa-cbc7-474a-aa6a-0f486357b8d5/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/9abff01c-ae50-4be6-a0f8-cd9be2b62b18/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/b090880c-160a-4dcc-bd3b-e185814693f1/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2026-02-21-리액티브-환경에서-몽고DB-트랜잭션을-찾을-수-없을-때.md",
+      "title": "리액티브 환경에서 몽고DB 트랜잭션을 찾을 수 없을 때",
+      "pubDate": "2026-02-21",
+      "url_slug": "리액티브-환경에서-몽고DB-트랜잭션을-찾을-수-없을-때",
+      "originalUrl": "https://velog.io/@broccolism/%EB%A6%AC%EC%95%A1%ED%8B%B0%EB%B8%8C-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C-%EB%AA%BD%EA%B3%A0DB-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EC%9D%84-%EC%B0%BE%EC%9D%84-%EC%88%98-%EC%97%86%EC%9D%84-%EB%95%8C",
+      "description": "그럴 땐 병렬 요청을 보내고 있는게 아닌지 확인해보세요! 똑같은 증상을 겪었던 누군가의 이슈: https://github.com/spring-projects/spring-data-mongodb/issues/4804 증상 스프링 웹플럭스 환경, @Tr…",
+      "imageCount": 2,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/1c305038-1da7-45c4-b9c3-3cb0c9a9eddc/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/eb70eaba-ac4a-46f2-bd86-7c125733ba9d/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-12-31-표로-정리하는-2025년-회고.md",
+      "title": "표로 정리하는 2025년 회고",
+      "pubDate": "2025-12-31",
+      "url_slug": "표로-정리하는-2025년-회고",
+      "originalUrl": "https://velog.io/@broccolism/%ED%91%9C%EB%A1%9C-%EC%A0%95%EB%A6%AC%ED%95%98%EB%8A%94-2025%EB%85%84-%ED%9A%8C%EA%B3%A0",
+      "description": "2025년을 되돌아보자. 올해 집중했던 삶의 부분이 무엇이 있을까 생각하면서 개발자로서, 자산 관리자로서 표로 정리해보기로 했다. 개인적으로 자본주의 사회에서 필요한 3박자인 돈/시간/건강을 모두 다루기 위해 시간과 건강도 간단히 생각해봤다. 혹시나…",
+      "imageCount": 0,
+      "imageUrls": []
+    },
+    {
+      "file": "src/content/blog/2025-11-22-드디어-완독-Release의-모든-것.md",
+      "title": "드디어 완독! Release의 모든 것 리뷰",
+      "pubDate": "2025-11-22",
+      "url_slug": "드디어-완독-Release의-모든-것",
+      "originalUrl": "https://velog.io/@broccolism/%EB%93%9C%EB%94%94%EC%96%B4-%EC%99%84%EB%8F%85-Release%EC%9D%98-%EB%AA%A8%EB%93%A0-%EA%B2%83",
+      "description": "Release의 모든 것: 대규모 웹 분산 시스템을 위한 운영 고려 설계(2판), 마이클 나이가드 지음, 박성철 역, 한빛미디어, 2023 (『Release It 릴리스 잇』(위키북스, 2007)의 2판이다.) 업무를 하면서 경험적으로만 알고 있던…",
+      "imageCount": 2,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/0e634830-d2e5-4fa6-a4e5-381d506542b5/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/5e48074a-697a-4c3a-a0c1-836a940cf403/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-10-26-카프카-컨슈머-지표-뜯어보기-fetch와-poll-metric.md",
+      "title": "카프카 컨슈머 지표 뜯어보기: fetch와 poll metric",
+      "pubDate": "2025-10-26",
+      "url_slug": "카프카-컨슈머-지표-뜯어보기-fetch와-poll-metric",
+      "originalUrl": "https://velog.io/@broccolism/%EC%B9%B4%ED%94%84%EC%B9%B4-%EC%BB%A8%EC%8A%88%EB%A8%B8-%EC%A7%80%ED%91%9C-%EB%9C%AF%EC%96%B4%EB%B3%B4%EA%B8%B0-fetch%EC%99%80-poll-metric",
+      "description": "발단 Spring Kafka Consumer 로 컨슈머 애플리케이션을 개발했다. 성능테스트를 하면서 브로커와 컨슈머 간에 무슨 일이 일어나는지 좀 더 자세히 알고 싶어서 모니터링 지표를 수집했는데, 수집하고보니 각 지표가 정확히 어떤걸 의미하는지 도…",
+      "imageCount": 5,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/07894ef3-7564-443a-8dad-40a807b547dc/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/1bb6d14c-f3b6-41b3-96a5-4d9127628f74/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/35d57319-a091-46a9-8b42-655938ed3d9e/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/4eab19d0-8430-47f4-858c-5105288a0bc1/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/8b45c41e-658f-4e8b-b3a2-30711ba461b0/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-09-20-너-GC-압수-Java에서-Rust까지-언어-탐방기1.md",
+      "title": "😇 너, GC 압수: Java에서 Rust까지 – 언어 탐방기 #1",
+      "pubDate": "2025-09-20",
+      "url_slug": "너-GC-압수-Java에서-Rust까지-언어-탐방기1",
+      "originalUrl": "https://velog.io/@broccolism/%EB%84%88-GC-%EC%95%95%EC%88%98-Java%EC%97%90%EC%84%9C-Rust%EA%B9%8C%EC%A7%80-%EC%96%B8%EC%96%B4-%ED%83%90%EB%B0%A9%EA%B8%B01",
+      "description": "점심시간에 엘리베이터 같이 탄 누군가의 말을 듣고 용기를 얻어 적는 글. . ?: 사실.. GC는 잘못된거라고 생각해요. ??: 그러면요? . ?: GC가 필요없어야지. 👩🏻: (!! 아니 어쩜 이렇게 나랑 같은 생각을?) 배경 1년 전에 이 글의…",
+      "imageCount": 1,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/f483d846-56a9-47ac-b452-157751138b0a/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-06-04-드디어-완독-소프트웨어아키텍처-101.md",
+      "title": "드디어 완독! 소프트웨어아키텍처 101",
+      "pubDate": "2025-06-04",
+      "url_slug": "드디어-완독-소프트웨어아키텍처-101",
+      "originalUrl": "https://velog.io/@broccolism/%EB%93%9C%EB%94%94%EC%96%B4-%EC%99%84%EB%8F%85-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-101",
+      "description": "소프트웨어 아키텍처 101 - 엔지니어링 접근 방식으로 배우는 소프트웨어 아키텍처 기초 마크 리처즈, 닐 포드 지음, OREILLY, 이일웅 옮김, 한빛미디어 🗓 어떻게 읽었나 재밌었다. 전체보기를 제외하고 내 벨로그 글 태그 1순위를 차지하고 있는…",
+      "imageCount": 2,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/bb436d46-d8e1-460a-b1c7-958d8e9cc0e0/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/bd12194c-931f-403d-802f-558257f43b2e/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-03-30-균형-있는-글쓰기-커뮤니티-생활-글또-10기-회고.md",
+      "title": "균형 있는 글쓰기 커뮤니티 생활 - 글또 10기 회고",
+      "pubDate": "2025-03-30",
+      "url_slug": "균형-있는-글쓰기-커뮤니티-생활-글또-10기-회고",
+      "originalUrl": "https://velog.io/@broccolism/%EA%B7%A0%ED%98%95-%EC%9E%88%EB%8A%94-%EA%B8%80%EC%93%B0%EA%B8%B0-%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0-%EC%83%9D%ED%99%9C-%EA%B8%80%EB%98%90-10%EA%B8%B0-%ED%9A%8C%EA%B3%A0",
+      "description": "어떤 커뮤니티였고 글또 공식 소개 가 궁금하다면 이곳에 가보자: https://geultto.github.io/ 이 글에는 내가 겪은 글또에 대해 적을 것이다.(당연) 글을 쓰는 모임 근데 이제 다들 좀 귀엽고 뽀짝한… 나는 무엇을 했나 - 참여 기…",
+      "imageCount": 9,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/02b35c54-7ed9-4daf-894e-297e45a3f303/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/10449c70-fadf-4c53-95e6-a6a98dad585f/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/3825a7c1-fa09-4416-88a0-9d3c635a1112/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/ac6ef296-aca1-405f-9140-fef98b5fb645/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/c47a6f8a-daa0-4bd0-846f-7470e88ea65c/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/d6aefc75-ca37-4453-b76b-e3c259b1aea1/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/e3b9e85a-634b-4256-8b7b-ca985a5673d6/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/e7f69fad-6cca-44f5-bdc8-087f37be5b63/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/eaa2039c-f24c-40f0-bbcd-050609a1b411/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-03-16-합의-알고리즘-Raft-논문-읽기-3--안전-제일.md",
+      "title": "⛑️ 합의 알고리즘 Raft 논문 읽기 - 3. 안전 제일",
+      "pubDate": "2025-03-16",
+      "url_slug": "합의-알고리즘-Raft-논문-읽기-3.-안전-제일",
+      "originalUrl": "https://velog.io/@broccolism/%ED%95%A9%EC%9D%98-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98-Raft-%EB%85%BC%EB%AC%B8-%EC%9D%BD%EA%B8%B0-3.-%EC%95%88%EC%A0%84-%EC%A0%9C%EC%9D%BC",
+      "description": "이번 시리즈에서는 In Search of an Understandable Consensus Algorithm (Extended Version) 를 읽고 정리합니다. 이번 글에서는 다음 부분을 다룹니다: - 안전성: 데이터 일관성을 보장하는 Raft…",
+      "imageCount": 2,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/bfbd5768-82a9-4953-9974-b2730b2af715/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/dea40f2c-c529-4cdf-aa82-9cc2d6f62466/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-03-02-페이지네이션으로-딱-절반만-조회하는-방법.md",
+      "title": "페이지네이션으로 딱 절반만 조회하는 방법",
+      "pubDate": "2025-03-02",
+      "url_slug": "페이지네이션으로-딱-절반만-조회하는-방법",
+      "originalUrl": "https://velog.io/@broccolism/%ED%8E%98%EC%9D%B4%EC%A7%80%EB%84%A4%EC%9D%B4%EC%85%98%EC%9C%BC%EB%A1%9C-%EB%94%B1-%EC%A0%88%EB%B0%98%EB%A7%8C-%EC%A1%B0%ED%9A%8C%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95",
+      "description": "그러니까 이건 실수에 대한 글이다. 내가 하고 싶었던 건 전체를 조회하는 거였다. 그런데 내가 만든 코드는 그렇지 않았다. 따라서 이건 일종의 반성문이다. 겉보기엔 마치 전체를 조회하는 것처럼 짜여있지만 실제로는 절반만 처리하는 마법 같은 코드를 만…",
+      "imageCount": 4,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/64b56e02-70a7-4b61-9b53-ea1c45c8f206/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/65a3f6ce-907a-4975-a1ca-529af0f3af66/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/bad12a73-07c3-4016-89c5-c0cccc542851/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/beb35d7e-7f4e-40bc-a0cf-84879d0d2cc7/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-02-16-드디어-완독-카프카-핵심-가이드.md",
+      "title": "드디어 완독! 카프카 핵심 가이드 (명언 모음)",
+      "pubDate": "2025-02-16",
+      "url_slug": "드디어-완독-카프카-핵심-가이드",
+      "originalUrl": "https://velog.io/@broccolism/%EB%93%9C%EB%94%94%EC%96%B4-%EC%99%84%EB%8F%85-%EC%B9%B4%ED%94%84%EC%B9%B4-%ED%95%B5%EC%8B%AC-%EA%B0%80%EC%9D%B4%EB%93%9C",
+      "description": "카프카 핵심 가이드 개정증보판, 그웬 샤피라, 토드 팔리노, 라지니 시바람, 크리트 페티 지음, OREILLY, 이동진 옮김, 제이펍 어떻게 읽었나 - 기간: 2024.08.09 - 2024.12.08 (12주 / 그렇다. 완독 후기를 적고 있는 지…",
+      "imageCount": 7,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/042116d8-3079-493d-9720-ce5c3144f9e5/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/0d0980ba-745e-4748-8376-4f4598a2e95e/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/1c5b3d5b-46db-4f33-a5b9-98869592c3cc/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/254c557d-bf0a-41e1-9785-b6fae8069d73/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/636f2efe-ad04-4de1-8f96-17d56bb05b8d/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/76a5fae9-6eda-42aa-b9ce-e09701f749d9/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/7c0d4174-43d8-4049-b992-0793ab264166/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-02-02-합의-알고리즘-Raft-논문-읽기-2--리더의-역할.md",
+      "title": "🦄 합의 알고리즘 Raft 논문 읽기 - 2. 리더의 역할",
+      "pubDate": "2025-02-02",
+      "url_slug": "합의-알고리즘-Raft-논문-읽기-2.-리더의-역할",
+      "originalUrl": "https://velog.io/@broccolism/%ED%95%A9%EC%9D%98-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98-Raft-%EB%85%BC%EB%AC%B8-%EC%9D%BD%EA%B8%B0-2.-%EB%A6%AC%EB%8D%94%EC%9D%98-%EC%97%AD%ED%95%A0",
+      "description": "이번 시리즈에서는 In Search of an Understandable Consensus Algorithm (Extended Version) 를 읽고 정리합니다. 이번 글에서는 다음 부분을 다룹니다: - 리더 노드의 역할 2가지: 클라이언트 요청…",
+      "imageCount": 2,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/48c5675d-50da-46ca-9ddb-9fb20e1fea12/image.png",
+        "https://velog.velcdn.com/images/broccolism/post/a0779dee-d35c-40b4-a6bf-f37fcf5ef256/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2025-01-19-2024-회고록-2-개발.md",
+      "title": "2024 회고록 (2) -  개발 💻",
+      "pubDate": "2025-01-19",
+      "url_slug": "2024-회고록-2-개발",
+      "originalUrl": "https://velog.io/@broccolism/2024-%ED%9A%8C%EA%B3%A0%EB%A1%9D-2-%EA%B0%9C%EB%B0%9C",
+      "description": "3년이 지났다. 이제 슬슬 어떻게 돌아가는지 알 것 같다. 일을 받아서 하는 자세와 일이 되게 만드는 자세의 차이를 알게 되었다. 그걸 알면서도, 일이 되게 만드는 사람이 되려면 아직 갈 길이 먼 것 같다. 일하는 방식 - // @@ TODO: im…",
+      "imageCount": 0,
+      "imageUrls": []
+    },
+    {
+      "file": "src/content/blog/2025-01-05-이것저것-적어보는-2024-회고록-1.md",
+      "title": "이것저것 적어보는 2024 회고록 (1)",
+      "pubDate": "2025-01-05",
+      "url_slug": "이것저것-적어보는-2024-회고록-1",
+      "originalUrl": "https://velog.io/@broccolism/%EC%9D%B4%EA%B2%83%EC%A0%80%EA%B2%83-%EC%A0%81%EC%96%B4%EB%B3%B4%EB%8A%94-2024-%ED%9A%8C%EA%B3%A0%EB%A1%9D-1",
+      "description": "인생을 몇가지 구역으로 나눈다면 어떤게 있을까? 인간은 저마다 각자의 시선과 생각을 갖고 삶을 살아간다. 그렇다면 회고글의 한 가운데에 ‘나’를 두어도 괜찮을 것 같다. 나와 내게 영향을 미치는 주변의 무언가들, 이렇게 나눠보자. 내 의식과 자아에…",
+      "imageCount": 4,
+      "imageUrls": [
+        "https://velog.velcdn.com/images/broccolism/post/22b7a3a7-1e28-426f-956b-94e70dfd34d2/image.jpeg",
+        "https://velog.velcdn.com/images/broccolism/post/3d24a114-9753-4488-a4f5-427953c17aed/image.jpeg",
+        "https://velog.velcdn.com/images/broccolism/post/721a1fa6-cde3-4bc3-8279-d9b946654139/image.jpeg",
+        "https://velog.velcdn.com/images/broccolism/post/f9eac456-4768-4e77-8882-0d147c578d24/image.png"
+      ]
+    },
+    {
+      "file": "src/content/blog/2024-12-13-40년차-프로그래머-번역-3-배우고-또-배우기.md",
+      "title": "\"40년차 프로그래머\" 번역 - (3) 미술가와 음악가로부터 배우기",
+      "pubDate": "2024-12-13",
+      "url_slug": "40년차-프로그래머-번역-3-배우고-또-배우기",
+      "originalUrl": "https://velog.io/@broccolism/40%EB%85%84%EC%B0%A8-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8-%EB%B2%88%EC%97%AD-3-%EB%B0%B0%EC%9A%B0%EA%B3%A0-%EB%98%90-%EB%B0%B0%EC%9A%B0%EA%B8%B0",
+      "description": "번역글입니다. 원 저작자의 허락을 받고, Noah Gibbs의 블로그 글 \"The Forty-Year Programmer\" 를 번역한 글입니다. - 글이 꽤 긴 관계로 제가 임의로 3 파트로 나누어 글을 올릴 예정입니다. 이번 글이 마지막 파트입니다…",
+      "imageCount": 0,
+      "imageUrls": []
+    },
+    {
+      "file": "src/content/blog/2024-11-22-40년차-프로그래머-번역-2-스프린트도-마라톤도-아닌-일기.md",
+      "title": "\"40년차 프로그래머\" 번역 - (2) 결국, 하게 된다",
+      "pubDate": "2024-11-22",
+      "url_slug": "40년차-프로그래머-번역-2-스프린트도-마라톤도-아닌-일기",
+      "originalUrl": "https://velog.io/@broccolism/40%EB%85%84%EC%B0%A8-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8-%EB%B2%88%EC%97%AD-2-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8%EB%8F%84-%EB%A7%88%EB%9D%BC%ED%86%A4%EB%8F%84-%EC%95%84%EB%8B%8C-%EC%9D%BC%EA%B8%B0",
+      "description": "번역글입니다. 원 저작자의 허락을 받고, Noah Gibbs의 블로그 글 \"The Forty-Year Programmer\" 를 번역한 글입니다. - 글이 꽤 긴 관계로 제가 임의로 3 파트로 나누어 글을 올릴 예정입니다. - 원문 링크: https:…",
+      "imageCount": 0,
+      "imageUrls": []
+    }
+  ]
+}

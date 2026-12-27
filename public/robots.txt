@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://broccolism.github.io/sitemap-index.xml

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR_NAME, GITHUB_URL, VELOG_URL, SITE_DESCRIPTION } from '../consts';
+---
+
+<BaseLayout title="About" description="Broccolism 소개">
+  <article class="prose">
+    <h1 style="margin-top: 0; font-size: 1.8rem;">About</h1>
+    <p><strong>{AUTHOR_NAME}</strong> — {SITE_DESCRIPTION}</p>
+    <p>
+      Velog에서 작성하던 글을 가볍고 자유롭게 커스터마이징할 수 있는 Astro + GitHub Pages 블로그로 옮겼습니다.
+    </p>
+    <ul>
+      <li>GitHub: <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">{GITHUB_URL}</a></li>
+      <li>Velog: <a href={VELOG_URL} target="_blank" rel="noopener noreferrer">{VELOG_URL}</a></li>
+    </ul>
+  </article>
+</BaseLayout>

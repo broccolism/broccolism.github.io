@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { tagToSlug } from '../../utils/tags';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+  const tags = new Set<string>();
+  for (const post of posts) {
+    for (const tag of post.data.tags) tags.add(tag);
+  }
+
+  return [...tags].map((tag) => ({
+    params: { tag: tagToSlug(tag) },
+    props: {
+      tag,
+      posts: posts.filter((p) => p.data.tags.includes(tag)),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={`#${tag}`} description={`#${tag} 태그가 달린 글 목록`}>
+  <p style="margin: 0 0 0.5rem;">
+    <a href={`${base}/tags/`} style="font-size: 0.9rem;">← 전체 태그</a>
+  </p>
+  <h1 style="margin-top: 0; font-size: 1.8rem;">#{tag} ({posts.length})</h1>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li class="post-item">
+        <a class="post-item-title" href={`${base}/blog/${post.id}/`}>
+          {post.data.title}
+        </a>
+        <div class="post-meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        </div>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
