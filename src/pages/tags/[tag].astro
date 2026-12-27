@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { tagToSlug } from '../../utils/tags';
+import PostCard from '../../components/PostCard.astro';
+import { tagToSlug } from '../../utils/slugs';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -23,7 +24,6 @@ export async function getStaticPaths() {
 
 const { tag, posts } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const formatDate = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <BaseLayout title={`#${tag}`} description={`#${tag} 태그가 달린 글 목록`}>
@@ -33,14 +33,7 @@ const formatDate = (d: Date) => d.toISOString().slice(0, 10);
   <h1 style="margin-top: 0; font-size: 1.8rem;">#{tag} ({posts.length})</h1>
   <ul class="post-list">
     {posts.map((post) => (
-      <li class="post-item">
-        <a class="post-item-title" href={`${base}/blog/${post.id}/`}>
-          {post.data.title}
-        </a>
-        <div class="post-meta">
-          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-        </div>
-      </li>
+      <PostCard post={post} showSeries={true} />
     ))}
   </ul>
 </BaseLayout>

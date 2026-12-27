@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { categoryToSlug, seriesToSlug, tagToSlug } from '../../utils/slugs';
+import PostCard from '../../components/PostCard.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -13,8 +13,6 @@ for (const post of posts) {
   byYear.get(year)!.push(post);
 }
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const formatShortDate = (d: Date) =>
-  `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 ---
 
 <BaseLayout title="Posts" description="작성한 모든 글 목록">
@@ -31,33 +29,12 @@ const formatShortDate = (d: Date) =>
       <h2 class="year-heading">{year}</h2>
       <ul class="post-list">
         {yearPosts.map((post) => (
-          <li class="post-item" style="padding: 0.9rem 0;">
-            <a class="post-item-title" href={`${base}/blog/${post.id}/`}>
-              {post.data.title}
-            </a>
-            <div class="post-meta">
-              <time datetime={post.data.pubDate.toISOString()}>{formatShortDate(post.data.pubDate)}</time>
-              {post.data.category && (
-                <a
-                  class="category-pill"
-                  href={`${base}/categories/${encodeURIComponent(categoryToSlug(post.data.category))}/`}
-                >
-                  {post.data.category}
-                </a>
-              )}
-              {post.data.series && (
-                <a
-                  class="series-pill"
-                  href={`${base}/series/${encodeURIComponent(seriesToSlug(post.data.series))}/`}
-                >
-                  📚 {post.data.series}
-                </a>
-              )}
-              {post.data.tags.slice(0, 4).map((tag) => (
-                <a class="tag-pill" href={`${base}/tags/${encodeURIComponent(tagToSlug(tag))}/`}>#{tag}</a>
-              ))}
-            </div>
-          </li>
+          <PostCard
+            post={post}
+            showDescription={false}
+            showSeries={true}
+            dateFormat="short"
+          />
         ))}
       </ul>
     </section>

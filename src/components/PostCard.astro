@@ -1,0 +1,83 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categoryToSlug, seriesToSlug, tagToSlug } from '../utils/slugs';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  showDescription?: boolean;
+  showCategory?: boolean;
+  showSeries?: boolean;
+  dateFormat?: 'full' | 'short';
+  episodeNum?: number;
+  maxTags?: number;
+}
+
+const {
+  post,
+  showDescription = true,
+  showCategory = true,
+  showSeries = false,
+  dateFormat = 'full',
+  episodeNum,
+  maxTags = 3,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const postUrl = `${base}/blog/${post.id}/`;
+const thumbSrc = post.data.thumbnail
+  ? post.data.thumbnail.startsWith('http')
+    ? post.data.thumbnail
+    : `${base}${post.data.thumbnail.startsWith('/') ? '' : '/'}${post.data.thumbnail}`
+  : null;
+
+const formatDate = (d: Date) =>
+  dateFormat === 'short'
+    ? `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`
+    : d.toISOString().slice(0, 10);
+---
+
+<li class="post-item">
+  <div class="post-card-row">
+    <div class="post-card-body">
+      <div class="post-card-title-row">
+        {episodeNum !== undefined && (
+          <span class="series-episode-num">{String(episodeNum).padStart(2, '0')}</span>
+        )}
+        <a class="post-item-title" href={postUrl}>
+          {post.data.title}
+        </a>
+      </div>
+      {showDescription && post.data.description && (
+        <p class="post-item-desc">{post.data.description}</p>
+      )}
+      <div class="post-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        {showCategory && post.data.category && (
+          <a
+            class="category-pill"
+            href={`${base}/categories/${encodeURIComponent(categoryToSlug(post.data.category))}/`}
+          >
+            {post.data.category}
+          </a>
+        )}
+        {showSeries && post.data.series && (
+          <a
+            class="series-pill"
+            href={`${base}/series/${encodeURIComponent(seriesToSlug(post.data.series))}/`}
+          >
+            📚 {post.data.series}
+          </a>
+        )}
+        {post.data.tags.slice(0, maxTags).map((tag) => (
+          <a class="tag-pill" href={`${base}/tags/${encodeURIComponent(tagToSlug(tag))}/`}>#{tag}</a>
+        ))}
+      </div>
+    </div>
+
+    {thumbSrc && (
+      <a class="post-card-thumb" href={postUrl} tabindex="-1" aria-hidden="true">
+        <img src={thumbSrc} alt="" loading="lazy" decoding="async" />
+      </a>
+    )}
+  </div>
+</li>

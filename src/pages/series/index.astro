@@ -17,7 +17,8 @@ const seriesList = [...seriesMap.entries()]
   .map(([name, items]) => {
     const newest = items[0];
     const oldest = items[items.length - 1];
-    return { name, slug: seriesToSlug(name), items, newest, oldest };
+    const thumbnail = items.find((p) => p.data.thumbnail)?.data.thumbnail || null;
+    return { name, slug: seriesToSlug(name), items, newest, oldest, thumbnail };
   })
   .sort((a, b) => b.newest.data.pubDate.valueOf() - a.newest.data.pubDate.valueOf());
 
@@ -32,17 +33,29 @@ const fmtYm = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padSta
   </p>
 
   <div class="collection-grid">
-    {seriesList.map(({ name, slug, items, newest, oldest }) => (
-      <a class="collection-card" href={`${base}/series/${encodeURIComponent(slug)}/`}>
-        <div class="collection-card-header">
-          <h2 class="collection-card-title">{name}</h2>
-          <span class="collection-count">{items.length}편</span>
+    {seriesList.map(({ name, slug, items, newest, oldest, thumbnail }) => (
+      <a class="collection-card has-thumb" href={`${base}/series/${encodeURIComponent(slug)}/`}>
+        {thumbnail && (
+          <div class="collection-card-thumb">
+            <img
+              src={thumbnail.startsWith('http') ? thumbnail : `${base}${thumbnail}`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        )}
+        <div class="collection-card-content">
+          <div class="collection-card-header">
+            <h2 class="collection-card-title">{name}</h2>
+            <span class="collection-count">{items.length}편</span>
+          </div>
+          <p class="collection-card-meta">
+            {fmtYm(oldest.data.pubDate)}
+            {fmtYm(oldest.data.pubDate) !== fmtYm(newest.data.pubDate) && ` ~ ${fmtYm(newest.data.pubDate)}`}
+          </p>
+          <p class="collection-card-latest">최근: {newest.data.title}</p>
         </div>
-        <p class="collection-card-meta">
-          {fmtYm(oldest.data.pubDate)}
-          {fmtYm(oldest.data.pubDate) !== fmtYm(newest.data.pubDate) && ` ~ ${fmtYm(newest.data.pubDate)}`}
-        </p>
-        <p class="collection-card-latest">최근: {newest.data.title}</p>
       </a>
     ))}
   </div>
