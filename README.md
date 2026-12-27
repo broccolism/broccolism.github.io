@@ -17,6 +17,8 @@
 
 - 🌐 블로그: [broccolism.github.io](https://broccolism.github.io/)
 - 📝 전체 글: [broccolism.github.io/blog](https://broccolism.github.io/blog/)
+- 📂 카테고리별 보기: [broccolism.github.io/categories](https://broccolism.github.io/categories/)
+- 📚 시리즈별 보기: [broccolism.github.io/series](https://broccolism.github.io/series/)
 - 🏷️ 태그별 보기: [broccolism.github.io/tags](https://broccolism.github.io/tags/)
 - 👋 About: [broccolism.github.io/about](https://broccolism.github.io/about/)
 - 📡 RSS: [broccolism.github.io/rss.xml](https://broccolism.github.io/rss.xml)

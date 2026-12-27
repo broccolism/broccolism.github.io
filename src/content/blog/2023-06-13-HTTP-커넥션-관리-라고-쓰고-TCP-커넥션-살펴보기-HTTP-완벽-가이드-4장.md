@@ -3,6 +3,7 @@ title: "HTTP 커넥션 관리 (라고 쓰고 TCP 커넥션 살펴보기) - HTTP 
 description: "이제 슬슬 뇌에 힘을 주고 읽기 시작했다. 그렇지 않으면 이해할 수가 없거든 😇 모든 HTTP 통신은 TCP로 이루어진다. 그래서 이번 장에서는 HTTP 통신에 영향을 미치는 TCP 통신의 특징도 짚고 넘어간다."
 pubDate: 2023-06-13
 updatedDate: 2026-12-10
+category: "독서"
 tags: ["http","tcp","소켓","알고리즘","책","최적화","커넥션"]
 series: "[독서] HTTP 완벽 가이드"
 thumbnail: "/images/velog/21352c1ee72d.png"

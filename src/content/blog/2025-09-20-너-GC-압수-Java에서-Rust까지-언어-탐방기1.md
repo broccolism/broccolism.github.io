@@ -3,6 +3,7 @@ title: "😇 너, GC 압수: Java에서 Rust까지 – 언어 탐방기 #1"
 description: "JVM 공부하다가 현타 온 사람이 러스트를 배우면서 든 생각"
 pubDate: 2025-09-20
 updatedDate: 2026-12-21
+category: "개발"
 tags: ["C/C++","GC","JVM","Java","Rust","가비지 컬렉터","메모리","설계","언어"]
 series: "언어 탐방기"
 thumbnail: "/images/velog/72a3b86ce23a.png"

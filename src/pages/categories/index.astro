@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categoryToSlug } from '../../utils/slugs';
+
+const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+  독서: '개발서와 소프트웨어 엔지니어링 도서 완독 기록 및 서평',
+  개발: '실무 트러블슈팅, 공식 문서 탐구, 언어·프레임워크와 개발 도구 기록',
+  회고: '반기·연간 회고, 스터디와 커뮤니티 참여 기록',
+  '설계·인프라': '소프트웨어 아키텍처, 분산 시스템(Kafka·Raft), 인프라 탐구',
+  '커리어·생각': '개발자 커리어, 일하는 방식, 소프트웨어와 AI에 대한 생각',
+};
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const catMap = new Map<string, typeof posts>();
+for (const post of posts) {
+  const cat = post.data.category || '미분류';
+  if (!catMap.has(cat)) catMap.set(cat, []);
+  catMap.get(cat)!.push(post);
+}
+
+const categories = [...catMap.entries()]
+  .map(([name, items]) => ({
+    name,
+    slug: categoryToSlug(name),
+    description: CATEGORY_DESCRIPTIONS[name] || '',
+    items,
+  }))
+  .sort((a, b) => b.items.length - a.items.length);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="Categories" description="카테고리별 글 모음">
+  <h1 style="margin-top: 0; font-size: 1.8rem;">Categories ({categories.length})</h1>
+  <p style="margin: 0 0 1.75rem; color: var(--text-muted); font-size: 0.95rem;">
+    큰 주제별로 정리된 글 목록입니다.
+  </p>
+
+  <div class="category-list">
+    {categories.map(({ name, slug, description, items }) => (
+      <section class="category-card">
+        <div class="collection-card-header">
+          <h2 class="collection-card-title" style="font-size: 1.15rem;">
+            <a href={`${base}/categories/${encodeURIComponent(slug)}/`}>{name}</a>
+          </h2>
+          <a class="collection-count" href={`${base}/categories/${encodeURIComponent(slug)}/`}>
+            {items.length}편 →
+          </a>
+        </div>
+        {description && <p class="category-card-desc">{description}</p>}
+        <ul class="category-preview-list">
+          {items.slice(0, 3).map((post) => (
+            <li>
+              <a href={`${base}/blog/${post.id}/`}>{post.data.title}</a>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toISOString().slice(0, 10)}
+              </time>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

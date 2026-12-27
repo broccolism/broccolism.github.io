@@ -3,6 +3,7 @@ title: "[GetX] GetX Pattern 을 적용한 플러터 폴더 구조"
 description: "새 플러터 프로젝트를 시작하는 누군가에게 도움이 되면 좋겠다. 😇"
 pubDate: 2022-08-09
 updatedDate: 2026-12-08
+category: "개발"
 tags: ["flutter","getx","폴더 구조"]
 thumbnail: "/images/velog/7a843244d85e.png"
 originalUrl: "https://velog.io/@broccolism/GetX-Pattern-%EC%9D%84-%EC%A0%81%EC%9A%A9%ED%95%9C-%ED%94%8C%EB%9F%AC%ED%84%B0-%ED%8F%B4%EB%8D%94-%EA%B5%AC%EC%A1%B0"

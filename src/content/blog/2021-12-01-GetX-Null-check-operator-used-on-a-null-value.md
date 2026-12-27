@@ -3,6 +3,7 @@ title: "[GetX] Null check operator used on a null value"
 description: "flutter + GetX 조합을 사용하면서 굉장히 불친절한 에러 메세지를 맞닥뜨렸다."
 pubDate: 2021-12-01
 updatedDate: 2026-12-09
+category: "개발"
 tags: ["flutter","getx","null value","개발기"]
 series: "dev-story"
 thumbnail: "/images/velog/ecee91fe6ae9.png"

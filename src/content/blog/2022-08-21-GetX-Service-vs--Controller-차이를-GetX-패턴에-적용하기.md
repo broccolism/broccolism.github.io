@@ -3,6 +3,7 @@ title: "[GetX] Service vs.  Controller 차이를 GetX 패턴에 적용하기"
 description: "문득 궁금해졌다. 공식 문서에 보면 서비스와 컨트롤러의 차이점에 대해 크게 눈에 띄게 설명해놓은 부분이 없다."
 pubDate: 2022-08-21
 updatedDate: 2026-12-18
+category: "개발"
 tags: ["Controller","flutter","getx","repository","service"]
 thumbnail: "/images/velog/34913cfef77c.png"
 originalUrl: "https://velog.io/@broccolism/GetX-Service-vs.-Controller-%EC%B0%A8%EC%9D%B4%EB%A5%BC-GetX-%ED%8C%A8%ED%84%B4%EC%97%90-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0"

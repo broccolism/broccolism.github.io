@@ -20,6 +20,8 @@ const isActive = (path: string) => {
     </a>
     <nav class="nav-group" aria-label="주 메뉴">
       <a class:list={['nav-link', { active: isActive('/blog') }]} href={withBase('/blog/')}>Posts</a>
+      <a class:list={['nav-link', { active: isActive('/categories') }]} href={withBase('/categories/')}>Categories</a>
+      <a class:list={['nav-link', { active: isActive('/series') }]} href={withBase('/series/')}>Series</a>
       <a class:list={['nav-link', { active: isActive('/tags') }]} href={withBase('/tags/')}>Tags</a>
       <a class:list={['nav-link', { active: isActive('/about') }]} href={withBase('/about/')}>About</a>
       <ThemeToggle />

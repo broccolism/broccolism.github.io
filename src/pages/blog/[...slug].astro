@@ -6,6 +6,16 @@ export async function getStaticPaths() {
   const posts = (await getCollection('blog', ({ data }) => !data.draft))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
+  const bySeries = new Map<string, CollectionEntry<'blog'>[]>();
+  for (const p of posts) {
+    if (!p.data.series) continue;
+    if (!bySeries.has(p.data.series)) bySeries.set(p.data.series, []);
+    bySeries.get(p.data.series)!.push(p);
+  }
+  for (const items of bySeries.values()) {
+    items.sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+  }
+
   return posts.map((post, i) => ({
     params: { slug: post.id },
     props: {
@@ -13,6 +23,7 @@ export async function getStaticPaths() {
       // Sorted newest first: index + 1 is older (prev), index - 1 is newer (next)
       prevPost: posts[i + 1] ?? null,
       nextPost: posts[i - 1] ?? null,
+      seriesPosts: post.data.series ? (bySeries.get(post.data.series) ?? []) : [],
     },
   }));
 }
@@ -21,12 +32,19 @@ interface Props {
   post: CollectionEntry<'blog'>;
   prevPost: CollectionEntry<'blog'> | null;
   nextPost: CollectionEntry<'blog'> | null;
+  seriesPosts: CollectionEntry<'blog'>[];
 }
 
-const { post, prevPost, nextPost } = Astro.props;
-const { Content } = await render(post);
+const { post, prevPost, nextPost, seriesPosts } = Astro.props;
+const { Content, headings } = await render(post);
 ---
 
-<BlogPostLayout post={post} prevPost={prevPost} nextPost={nextPost}>
+<BlogPostLayout
+  post={post}
+  prevPost={prevPost}
+  nextPost={nextPost}
+  seriesPosts={seriesPosts}
+  headings={headings}
+>
   <Content />
 </BlogPostLayout>

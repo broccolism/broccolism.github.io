@@ -1,0 +1,76 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{tocHeadings.length >= 2 && (
+  <>
+    <details class="toc-mobile" aria-label="목차">
+      <summary>목차 ({tocHeadings.length})</summary>
+      <nav>
+        <ul class="toc-list">
+          {tocHeadings.map((h) => (
+            <li class:list={[`depth-${h.depth}`]}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+
+    <aside class="toc-desktop" aria-label="목차">
+      <p class="toc-heading">목차</p>
+      <nav>
+        <ul class="toc-list">
+          {tocHeadings.map((h) => (
+            <li class:list={[`depth-${h.depth}`]}>
+              <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+
+    <script is:inline>
+      (() => {
+        const links = Array.from(document.querySelectorAll('[data-toc-link]'));
+        if (!links.length) return;
+
+        const targets = links
+          .map((link) => {
+            const id = link.getAttribute('data-toc-link');
+            const el = id ? document.getElementById(id) : null;
+            return el ? { id, el, link } : null;
+          })
+          .filter(Boolean);
+
+        if (!targets.length) return;
+
+        function setActive(activeId) {
+          for (const item of targets) {
+            item.link.classList.toggle('active', item.id === activeId);
+          }
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.filter((e) => e.isIntersecting);
+            if (visible.length > 0) {
+              visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+              setActive(visible[0].target.id);
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+        );
+
+        for (const item of targets) observer.observe(item.el);
+      })();
+    </script>
+  </>
+)}

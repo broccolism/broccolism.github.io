@@ -3,6 +3,7 @@ title: "Udemy 강의 - Docker & Kubernetes : 실전 가이드 후기"
 description: "듣고싶은게 없으면 안 들으려고 했는데, 강의 하나가 눈에 들어왔다."
 pubDate: 2024-04-07
 updatedDate: 2026-12-19
+category: "설계·인프라"
 tags: ["k8s","강의","도커","유데미","후기"]
 thumbnail: "/images/velog/dcea2b8747b0.png"
 originalUrl: "https://velog.io/@broccolism/Udemy-%EA%B0%95%EC%9D%98-Docker-Kubernetes-%EC%8B%A4%EC%A0%84-%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%9B%84%EA%B8%B0"

@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { seriesToSlug } from '../../utils/slugs';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft && Boolean(data.series)))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const seriesMap = new Map<string, typeof posts>();
+for (const post of posts) {
+  const name = post.data.series!;
+  if (!seriesMap.has(name)) seriesMap.set(name, []);
+  seriesMap.get(name)!.push(post);
+}
+
+const seriesList = [...seriesMap.entries()]
+  .map(([name, items]) => {
+    const newest = items[0];
+    const oldest = items[items.length - 1];
+    return { name, slug: seriesToSlug(name), items, newest, oldest };
+  })
+  .sort((a, b) => b.newest.data.pubDate.valueOf() - a.newest.data.pubDate.valueOf());
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const fmtYm = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+---
+
+<BaseLayout title="Series" description="주제별로 묶인 연재 시리즈 모음">
+  <h1 style="margin-top: 0; font-size: 1.8rem;">Series ({seriesList.length})</h1>
+  <p style="margin: 0 0 1.75rem; color: var(--text-muted); font-size: 0.95rem;">
+    주제별로 이어지는 글들을 시리즈로 모았습니다.
+  </p>
+
+  <div class="collection-grid">
+    {seriesList.map(({ name, slug, items, newest, oldest }) => (
+      <a class="collection-card" href={`${base}/series/${encodeURIComponent(slug)}/`}>
+        <div class="collection-card-header">
+          <h2 class="collection-card-title">{name}</h2>
+          <span class="collection-count">{items.length}편</span>
+        </div>
+        <p class="collection-card-meta">
+          {fmtYm(oldest.data.pubDate)}
+          {fmtYm(oldest.data.pubDate) !== fmtYm(newest.data.pubDate) && ` ~ ${fmtYm(newest.data.pubDate)}`}
+        </p>
+        <p class="collection-card-latest">최근: {newest.data.title}</p>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

@@ -3,6 +3,7 @@ title: "[Flutter+GetX] 다이얼로그는 왜 onInit에서 못 쓰지? - 1 frame
 description: "공식 문서를 뒤져가며 정답을 찾은 이야기"
 pubDate: 2021-12-12
 updatedDate: 2026-12-17
+category: "개발"
 tags: ["dialog","flutter","frame","getx","initState","lifecycle","onInit","onReady","rendering"]
 series: "공식 문서 읽기 프로젝트"
 thumbnail: "/images/velog/56d8db902bbb.png"

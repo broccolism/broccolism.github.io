@@ -3,6 +3,7 @@ title: "Logstash Ruby Filter"
 description: "함수는 init에서 정의하자."
 pubDate: 2022-09-13
 updatedDate: 2026-12-19
+category: "설계·인프라"
 tags: ["ELK","Logstash","TIL","filter","init","ruby"]
 series: "ELK Stack"
 thumbnail: "/images/velog/55a4c7d8f81a.png"

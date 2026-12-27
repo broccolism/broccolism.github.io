@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { seriesToSlug } from '../utils/slugs';
+
+interface Props {
+  seriesName: string;
+  seriesPosts: CollectionEntry<'blog'>[];
+  currentId: string;
+}
+
+const { seriesName, seriesPosts, currentId } = Astro.props;
+const currentIndex = seriesPosts.findIndex((p) => p.id === currentId);
+const prevInSeries = currentIndex > 0 ? seriesPosts[currentIndex - 1] : null;
+const nextInSeries =
+  currentIndex >= 0 && currentIndex < seriesPosts.length - 1
+    ? seriesPosts[currentIndex + 1]
+    : null;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const seriesUrl = `${base}/series/${encodeURIComponent(seriesToSlug(seriesName))}/`;
+---
+
+{seriesPosts.length > 0 && (
+  <aside class="series-box" aria-label={`시리즈: ${seriesName}`}>
+    <div class="series-box-top">
+      <a class="series-box-title" href={seriesUrl}>
+        📚 {seriesName}
+      </a>
+      <span class="series-box-progress">
+        {currentIndex + 1} / {seriesPosts.length}
+      </span>
+    </div>
+
+    <details class="series-box-details">
+      <summary>시리즈 목차 보기 ({seriesPosts.length}편)</summary>
+      <ol class="series-box-list">
+        {seriesPosts.map((item, idx) => {
+          const isCurrent = item.id === currentId;
+          return (
+            <li class:list={[{ current: isCurrent }]}>
+              <span class="series-idx">{idx + 1}.</span>
+              {isCurrent ? (
+                <span class="series-current-title">{item.data.title}</span>
+              ) : (
+                <a href={`${base}/blog/${item.id}/`}>{item.data.title}</a>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </details>
+
+    {(prevInSeries || nextInSeries) && (
+      <div class="series-box-nav">
+        {prevInSeries ? (
+          <a href={`${base}/blog/${prevInSeries.id}/`}>← 이전 편</a>
+        ) : (
+          <span class="disabled">← 이전 편</span>
+        )}
+        <a href={seriesUrl}>전체 목록</a>
+        {nextInSeries ? (
+          <a href={`${base}/blog/${nextInSeries.id}/`}>다음 편 →</a>
+        ) : (
+          <span class="disabled">다음 편 →</span>
+        )}
+      </div>
+    )}
+  </aside>
+)}

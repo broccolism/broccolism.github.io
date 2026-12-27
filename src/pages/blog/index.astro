@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { tagToSlug } from '../../utils/tags';
+import { categoryToSlug, seriesToSlug, tagToSlug } from '../../utils/slugs';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -18,7 +18,13 @@ const formatShortDate = (d: Date) =>
 ---
 
 <BaseLayout title="Posts" description="작성한 모든 글 목록">
-  <h1 style="margin-top: 0; font-size: 1.8rem;">Posts ({posts.length})</h1>
+  <div class="section-header" style="margin-bottom: 0.5rem;">
+    <h1 style="margin: 0; font-size: 1.8rem;">Posts ({posts.length})</h1>
+    <div style="display: flex; gap: 0.75rem; font-size: 0.88rem;">
+      <a href={`${base}/categories/`}>카테고리별</a>
+      <a href={`${base}/series/`}>시리즈별</a>
+    </div>
+  </div>
 
   {[...byYear.entries()].map(([year, yearPosts]) => (
     <section>
@@ -31,7 +37,23 @@ const formatShortDate = (d: Date) =>
             </a>
             <div class="post-meta">
               <time datetime={post.data.pubDate.toISOString()}>{formatShortDate(post.data.pubDate)}</time>
-              {post.data.tags.map((tag) => (
+              {post.data.category && (
+                <a
+                  class="category-pill"
+                  href={`${base}/categories/${encodeURIComponent(categoryToSlug(post.data.category))}/`}
+                >
+                  {post.data.category}
+                </a>
+              )}
+              {post.data.series && (
+                <a
+                  class="series-pill"
+                  href={`${base}/series/${encodeURIComponent(seriesToSlug(post.data.series))}/`}
+                >
+                  📚 {post.data.series}
+                </a>
+              )}
+              {post.data.tags.slice(0, 4).map((tag) => (
                 <a class="tag-pill" href={`${base}/tags/${encodeURIComponent(tagToSlug(tag))}/`}>#{tag}</a>
               ))}
             </div>

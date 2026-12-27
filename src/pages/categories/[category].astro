@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categoryToSlug, seriesToSlug, tagToSlug } from '../../utils/slugs';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+  const catMap = new Map<string, typeof posts>();
+  for (const post of posts) {
+    const cat = post.data.category || '미분류';
+    if (!catMap.has(cat)) catMap.set(cat, []);
+    catMap.get(cat)!.push(post);
+  }
+
+  return [...catMap.entries()].map(([name, items]) => ({
+    params: { category: categoryToSlug(name) },
+    props: { name, posts: items },
+  }));
+}
+
+const { name, posts } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={`카테고리: ${name}`} description={`${name} 카테고리 글 목록 (${posts.length}편)`}>
+  <p style="margin: 0 0 0.5rem;">
+    <a href={`${base}/categories/`} style="font-size: 0.9rem;">← 전체 카테고리</a>
+  </p>
+  <h1 style="margin-top: 0; font-size: 1.8rem;">{name} ({posts.length})</h1>
+
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li class="post-item">
+        <a class="post-item-title" href={`${base}/blog/${post.id}/`}>
+          {post.data.title}
+        </a>
+        {post.data.description && (
+          <p class="post-item-desc">{post.data.description}</p>
+        )}
+        <div class="post-meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          {post.data.series && (
+            <a
+              class="series-pill"
+              href={`${base}/series/${encodeURIComponent(seriesToSlug(post.data.series))}/`}
+            >
+              📚 {post.data.series}
+            </a>
+          )}
+          {post.data.tags.slice(0, 4).map((tag) => (
+            <a class="tag-pill" href={`${base}/tags/${encodeURIComponent(tagToSlug(tag))}/`}>#{tag}</a>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

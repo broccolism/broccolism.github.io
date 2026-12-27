@@ -3,6 +3,7 @@ title: "1달간 사용하며 느낀 플러터 GetX + GraphQL 조합의 장단점
 description: "GetX + GetXPattern + GraphQL 1달 사용기"
 pubDate: 2021-08-28
 updatedDate: 2026-12-18
+category: "개발"
 tags: ["architecture","flutter","getx","graphql","pattern","project","비교","사용기","후기"]
 thumbnail: "/images/velog/5148cfd8414c.png"
 originalUrl: "https://velog.io/@broccolism/1%EB%8B%AC%EA%B0%84-%EC%82%AC%EC%9A%A9%ED%95%98%EB%A9%B0-%EB%8A%90%EB%82%80-%ED%94%8C%EB%9F%AC%ED%84%B0-GetX-GraphQL-%EC%A1%B0%ED%95%A9%EC%9D%98-%EC%9E%A5%EB%8B%A8%EC%A0%90"

@@ -3,6 +3,7 @@ title: "카프카 컨슈머 지표 뜯어보기: fetch와 poll metric"
 description: "이게 대체 무슨 소린지 알아보기."
 pubDate: 2025-10-26
 updatedDate: 2026-12-16
+category: "설계·인프라"
 tags: ["Fetch","Grafana","broker","consumer","kafka","metric","poll","메세지 큐","분석","브로커","성능","스트리밍","지표","카프카","컨슈머"]
 series: "분산 시스템 알아보기 프로젝트"
 thumbnail: "/images/velog/7f0272530916.png"

@@ -3,6 +3,7 @@ title: "왜 \"application\"/json 일까? - HTTP 완벽 가이드 1, 2장"
 description: "첫 페이지에 나왔던 질문들(그러니까 '단원 목표')에 대한 대답을 간단히 하고, 흥미로웠던 내용 몇가지만 자세히 적어보겠다."
 pubDate: 2023-05-28
 updatedDate: 2026-12-18
+category: "독서"
 tags: ["IANA","MIME","URI","http","url","웹","책"]
 series: "[독서] HTTP 완벽 가이드"
 thumbnail: "/images/velog/e481b08dd007.png"

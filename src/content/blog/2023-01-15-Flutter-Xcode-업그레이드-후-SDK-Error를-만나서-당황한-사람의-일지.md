@@ -3,6 +3,7 @@ title: "[Flutter] Xcode 업그레이드 후 SDK Error를 만나서 당황한 사
 description: "xcode 업그레이드했더니 Failed to determine realpath of ... 에러 났을 때"
 pubDate: 2023-01-15
 updatedDate: 2026-12-20
+category: "개발"
 tags: ["Xcode","error","flutter"]
 series: "dev-story"
 thumbnail: "/images/velog/beeb98817262.png"

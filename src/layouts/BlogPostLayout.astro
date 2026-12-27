@@ -1,17 +1,22 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Comments from '../components/Comments.astro';
-import { tagToSlug } from '../utils/tags';
+import SeriesBox from '../components/SeriesBox.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { categoryToSlug, seriesToSlug, tagToSlug } from '../utils/slugs';
 
 interface Props {
   post: CollectionEntry<'blog'>;
   prevPost?: CollectionEntry<'blog'> | null;
   nextPost?: CollectionEntry<'blog'> | null;
+  seriesPosts?: CollectionEntry<'blog'>[];
+  headings?: MarkdownHeading[];
 }
 
-const { post, prevPost, nextPost } = Astro.props;
-const { title, description, pubDate, updatedDate, tags, series, thumbnail, originalUrl } = post.data;
+const { post, prevPost, nextPost, seriesPosts = [], headings = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, category, tags, series, thumbnail, originalUrl } = post.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const formatDate = (date: Date) =>
@@ -25,9 +30,24 @@ const formatDate = (date: Date) =>
 <BaseLayout title={title} description={description} image={thumbnail}>
   <article>
     <header class="article-header">
-      {series && (
-        <div class="post-meta" style="margin-bottom: 0.4rem;">
-          <span>시리즈: {series}</span>
+      {(category || series) && (
+        <div class="post-meta" style="margin-bottom: 0.55rem;">
+          {category && (
+            <a
+              class="category-pill"
+              href={`${base}/categories/${encodeURIComponent(categoryToSlug(category))}/`}
+            >
+              {category}
+            </a>
+          )}
+          {series && (
+            <a
+              class="series-pill"
+              href={`${base}/series/${encodeURIComponent(seriesToSlug(series))}/`}
+            >
+              📚 {series}
+            </a>
+          )}
         </div>
       )}
       <h1 class="article-title">{title}</h1>
@@ -50,6 +70,12 @@ const formatDate = (date: Date) =>
         </div>
       )}
     </header>
+
+    {series && seriesPosts.length > 0 && (
+      <SeriesBox seriesName={series} seriesPosts={seriesPosts} currentId={post.id} />
+    )}
+
+    <TableOfContents headings={headings} />
 
     <div class="prose">
       <slot />

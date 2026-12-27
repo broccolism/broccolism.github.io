@@ -3,6 +3,7 @@ title: "[Javascript] Promise.all에서 에러 핸들링하기"
 description: "단비거야 / Promise.all 중간에 에러가 나도 계속 진행하고 싶을 때 해결책 2가지."
 pubDate: 2021-07-24
 updatedDate: 2026-12-14
+category: "개발"
 tags: ["JavaScript","all","async","await","error","handling","promise","typescript","개발일지"]
 series: "dev-story"
 thumbnail: "/images/velog/76a01e88127e.png"

@@ -3,6 +3,7 @@ title: "border-radius 제대로 정하기"
 description: "CSS로 우리가 원하는 \"자연스러운\" 모서리가 둥근 직사각형 만들기"
 pubDate: 2021-05-23
 updatedDate: 2026-12-21
+category: "개발"
 tags: ["CSS","border-radius","design"]
 thumbnail: "/images/velog/8d9797d4fb24.png"
 originalUrl: "https://velog.io/@broccolism/border-radius%EB%A5%BC-%EC%A0%95%ED%95%A0-%EB%95%8C-%EC%A3%BC%EC%9D%98%ED%95%A0-%EC%A0%90"

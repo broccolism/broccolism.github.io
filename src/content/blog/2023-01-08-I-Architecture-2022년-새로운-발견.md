@@ -3,6 +3,7 @@ title: "I 💚 Architecture - 2022년, 새로운 발견"
 description: "2022년은 격변의 시기였다. 그만큼 회고할 내용도 많아서 여러편으로 회고록을 작성하고 있다. 드디어 마지막, 기술 편이다."
 pubDate: 2023-01-08
 updatedDate: 2026-12-17
+category: "회고"
 tags: ["2022","회고록"]
 series: "회고록"
 thumbnail: "/images/velog/66fbcf1e0452.png"
